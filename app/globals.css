@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================
+   语义化色板 —— 浅色与深色通过切换 .dark 类名驱动
+   数值为 RGB 三元组，配合 Tailwind 的 <alpha-value> 使用
+   ============================================================= */
+:root {
+  --canvas: 251 251 250; /* 页面底色，接近纸白 */
+  --surface: 255 255 255; /* 卡片 / 浮层 */
+  --ink: 23 23 23; /* 主文字 */
+  --subtle: 90 90 90; /* 次要文字 */
+  --faint: 150 150 150; /* 最弱文字 */
+  --line: 232 232 230; /* 分割线 / 描边 */
+  --accent: 0 113 227; /* 强调色（Apple 蓝） */
+}
+
+.dark {
+  --canvas: 12 12 13;
+  --surface: 24 24 26;
+  --ink: 240 240 240;
+  --subtle: 168 168 170;
+  --faint: 110 110 115;
+  --line: 42 42 46;
+  --accent: 41 151 255;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 偏移锚点定位，避免被吸顶导航遮挡 */
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+/* 细腻的选区颜色 */
+::selection {
+  background: rgb(var(--accent) / 0.18);
+}
